@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { transform } = require('lightningcss');
 
-const srcFile = path.join(__dirname, 'src', 'css-resolution.css');
+const srcFile = path.join(__dirname, 'src', 'resolution.css');
 const distDir = path.join(__dirname, 'dist');
 
 // Read source
@@ -15,22 +15,22 @@ if (!fs.existsSync(distDir)) {
 
 // Unminified — just normalize formatting
 const { code: unminified } = transform({
-  filename: 'css-resolution.css',
+  filename: 'resolution.css',
   code: Buffer.from(source),
   minify: false,
 });
 
-fs.writeFileSync(path.join(distDir, 'css-resolution.css'), unminified);
+fs.writeFileSync(path.join(distDir, 'resolution.css'), unminified);
 
 // Minified
 const { code: minified } = transform({
-  filename: 'css-resolution.css',
+  filename: 'resolution.css',
   code: Buffer.from(source),
   minify: true,
 });
 
-fs.writeFileSync(path.join(distDir, 'css-resolution.min.css'), minified);
+fs.writeFileSync(path.join(distDir, 'resolution.min.css'), minified);
 
 console.log('Build complete:');
-console.log(`  dist/css-resolution.css     ${unminified.length} bytes`);
-console.log(`  dist/css-resolution.min.css ${minified.length} bytes`);
+console.log(`  dist/resolution.css     ${unminified.length} bytes`);
+console.log(`  dist/resolution.min.css ${minified.length} bytes`);
