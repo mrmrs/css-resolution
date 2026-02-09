@@ -1,38 +1,44 @@
 {
   "name": "css-resolution",
-  "style": "resolution.css",
-  "version": "1.0.7",
-  "homepage": "http://github.com/mrmrs/css-resolution",
-  "description": "Css module of single purpose classes for resolution",
+  "version": "2.0.0",
+  "description": "Functional CSS for resolution",
+  "style": "dist/resolution.css",
+  "main": "dist/resolution.css",
+  "exports": {
+    ".": "./dist/resolution.css",
+    "./dist/*": "./dist/*",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "node build.js",
+    "prepublishOnly": "npm run build"
+  },
   "keywords": [
     "css",
-    "oocss",
-    "resolution"
+    "resolution",
+    "utility",
+    "single-purpose",
+    "functional-css"
   ],
-  "css-resolution": {
+  "homepage": "https://github.com/mrmrs/css-resolution",
+  "repository": {
     "type": "git",
-    "url": "http://github.com/mrmrs/css-resolution.git"
+    "url": "https://github.com/mrmrs/css-resolution.git"
   },
   "bugs": {
-    "url": "https://github.com/mrmrs/css-resolution/issues",
-    "email": "hi@mrmrs.cc"
+    "url": "https://github.com/mrmrs/css-resolution/issues"
   },
   "author": {
     "name": "Adam Morse",
     "email": "hi@mrmrs.cc",
     "url": "http://mrmrs.cc"
   },
-  "contributors": [
-    {
-      "name": "Adam Morse",
-      "email": "hi@mrmrs.cc"
-    }
-  ],
-  "license": "MIT",
+  "license": "ISC",
   "devDependencies": {
     "lightningcss": "^1"
-  },
-  "scripts": {
-    "build": "node build.js"
   }
 }
